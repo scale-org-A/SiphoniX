@@ -1,0 +1,83 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+	
+  <parent>
+    <groupId>io.github.brice10</groupId>
+    <artifactId>siphonix-plugins</artifactId>
+    <version>1.0.0</version>
+    <relativePath>../pom.xml</relativePath>
+  </parent>
+
+  <artifactId>adaptiflow-engine-plugin</artifactId>
+  <packaging>jar</packaging>
+
+  <name>AdaptiFlow Engine Plugin</name>
+  <description>AdaptiFlow scenario engine packaged as a SiphoniX runtime plugin artifact</description>
+
+  <dependencies>
+    <dependency>
+      <groupId>io.github.brice10</groupId>
+      <artifactId>siphonix-api</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>io.github.brice10</groupId>
+      <artifactId>adaptiflow</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>io.github.brice10</groupId>
+      <artifactId>metricscollectorbase</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>io.github.brice10</groupId>
+      <artifactId>adaptationactionsbase</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.yaml</groupId>
+      <artifactId>snakeyaml</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-api</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-simple</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.github.brice10</groupId>
+      <artifactId>siphonix-kernel</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <finalName>io.github.brice10.adaptiflow-engine-plugin</finalName>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-assembly-plugin</artifactId>
+        <configuration>
+          <descriptorRefs>
+            <descriptorRef>jar-with-dependencies</descriptorRef>
+          </descriptorRefs>
+        </configuration>
+        <executions>
+          <execution>
+            <id>make-assembly</id>
+            <phase>package</phase>
+            <goals>
+              <goal>single</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

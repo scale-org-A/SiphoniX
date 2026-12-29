@@ -1,0 +1,7 @@
+/bin/
+/target/
+/siphonix-plugins/adaptiflow-engine-plugin/target/
+/siphonix-api/target/
+/siphonix-kernel/target/
+/siphonix-runtime/target/
+/siphonix-plugins/target/
